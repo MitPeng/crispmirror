@@ -1,0 +1,65 @@
+CrispMirror（清屏投屏）1.0.0 — 第三方组件与许可说明
+============================================================
+
+本程序的控制台界面、设备管理逻辑、画质配置与打包脚本为本项目代码。
+为了传输手机画面，本程序在首次启动时把下列官方组件释放到：
+  %LOCALAPPDATA%\CrispMirror\backend\scrcpy-5.1\
+释放过程不联网下载，也不修改这些二进制文件。
+
+1. scrcpy 5.1
+   Copyright (C) 2017-2026 Genymobile and contributors
+   License: Apache License 2.0
+   Source: https://github.com/Genymobile/scrcpy
+   Official archive: scrcpy-win64-v5.1.zip
+   SHA-256: c605b06a5875f54dcceecc499dcee0eca0e3102ecfacf738660c12dbcbdc78d4
+   Files include scrcpy.exe, scrcpy-server, scrcpy.png and the DLLs below.
+   License text: licenses\scrcpy-LICENSE.txt
+
+2. Android Debug Bridge (adb) 37.0.4, AdbWinApi.dll, AdbWinUsbApi.dll
+   Copyright (C) The Android Open Source Project
+   License: Apache License 2.0
+   Sources: https://android.googlesource.com/platform/packages/modules/adb/
+            https://developer.android.com/tools/releases/platform-tools
+   Included unmodified in the official scrcpy 5.1 Windows x64 release.
+   Apache 2.0 license text: licenses\scrcpy-LICENSE.txt
+
+3. FFmpeg 9.1 libraries (avcodec-63.dll, avformat-63.dll, avutil-61.dll,
+   swresample-7.dll)
+   Copyright (C) the FFmpeg developers
+   License: GNU Lesser General Public License v2.1 or later.
+   Source: https://ffmpeg.org/  and  https://github.com/FFmpeg/FFmpeg
+   The upstream scrcpy Windows build configuration used for the official
+   archive does not enable --enable-gpl or --enable-nonfree.
+   The libraries are unmodified, dynamically linked and can be replaced with a
+   compatible build under the terms of the LGPL.
+   License text: licenses\FFmpeg-COPYING.LGPLv2.1.txt
+
+4. SDL 3.4.22 (SDL3.dll)
+   Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
+   License: zlib License
+   Source: https://github.com/libsdl-org/SDL
+   License text: licenses\SDL3-LICENSE.txt
+
+5. libusb 1.0.30 (libusb-1.0.dll)
+   Copyright (C) the libusb developers
+   License: GNU Lesser General Public License v2.1 or later
+   Source: https://github.com/libusb/libusb
+   License text: licenses\libusb-COPYING.txt
+
+6. dav1d 1.5.5
+   Copyright (C) 2018-2025 VideoLAN and dav1d authors
+   License: BSD 2-Clause
+   Source: https://code.videolan.org/videolan/dav1d
+   dav1d is part of the scrcpy 5.1 Windows release's dependency stack.
+   License text: licenses\dav1d-COPYING.txt
+
+7. .NET 10 runtime and Windows Presentation Foundation
+   Bundled inside the self-contained executable.
+   Copyright (C) .NET Foundation and Contributors
+   License: MIT
+   Source: https://github.com/dotnet/runtime
+   License text: licenses\dotnet-runtime-LICENSE.txt
+
+All product names, logos and trademarks are the property of their respective owners.
+CrispMirror's own source code is licensed under the MIT License (see LICENSE.txt).
+The licenses listed above apply to the respective third-party components.

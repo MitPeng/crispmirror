@@ -1,0 +1,14 @@
+bin/
+obj/
+.build/
+.dotnet/
+.tools/
+_download/
+dist/
+__pycache__/
+*.pyc
+*.user
+*.suo
+.vs/
+Thumbs.db
+.DS_Store

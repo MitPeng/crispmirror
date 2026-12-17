@@ -1,0 +1,1108 @@
+<Window x:Class="CrispMirror.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="CrispMirror · 清屏投屏"
+        Width="1240"
+        Height="820"
+        MinWidth="1080"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#F4F7FB"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="{StaticResource AppFont}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        Icon="Assets/app.ico">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid x:Name="RootGrid" Background="#F4F7FB" ClipToBounds="True">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="254"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left rail -->
+        <Grid Grid.Column="0" Background="{StaticResource SidebarGradient}" ClipToBounds="True"
+              MouseLeftButtonDown="TitleArea_MouseLeftButtonDown">
+            <Ellipse Width="390" Height="390" HorizontalAlignment="Right" VerticalAlignment="Top"
+                     Margin="0,-235,-200,0" IsHitTestVisible="False">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#554E9BFF" Offset="0"/>
+                        <GradientStop Color="#004E9BFF" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse Width="300" Height="300" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                     Margin="-180,0,0,-170" IsHitTestVisible="False">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#4D08C5B0" Offset="0"/>
+                        <GradientStop Color="#0008C5B0" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <Grid Margin="26,25,26,23">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="Assets/logo.png" Width="43" Height="43"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="CrispMirror" Foreground="White" FontSize="19" FontWeight="Bold"/>
+                        <TextBlock Text="清屏投屏 · HD" Foreground="#86B8DD" FontSize="9.5" FontWeight="SemiBold"
+                                   Margin="1,3,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Row="1" Margin="0,38,0,0" Background="#14FFFFFF" BorderBrush="#24FFFFFF"
+                        BorderThickness="1" CornerRadius="18" Padding="18,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="EngineStatusDot" Width="6" Height="6" Fill="#34D399"
+                                     VerticalAlignment="Center"/>
+                            <TextBlock x:Name="EngineStatusText" Text="正在准备投屏引擎" Foreground="#A5C8E4"
+                                       FontSize="10.5" Margin="7,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="当前画质" Foreground="#7FA7C6" FontSize="10" Margin="0,19,0,0"/>
+                        <TextBlock x:Name="SidebarQuality" Text="1080P · 60 FPS" Foreground="White"
+                                   FontSize="22" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="SidebarQualityDetail" Text="16 Mbps · H.265 优先"
+                                   Foreground="#B1CCE3" FontSize="10.5" Margin="0,5,0,0"/>
+                        <Border Height="1" Background="#24FFFFFF" Margin="0,15,0,13"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8EA;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                                           Foreground="#76D7F0" VerticalAlignment="Center"/>
+                                <TextBlock Text="USB 直连" Foreground="#A8C7DF" FontSize="10" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="&#xE945;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                                           Foreground="#76D7F0" VerticalAlignment="Center"/>
+                                <TextBlock Text="高清低延迟" Foreground="#A8C7DF" FontSize="10" Margin="6,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" VerticalAlignment="Bottom" Background="#0EFFFFFF" BorderBrush="#1CFFFFFF"
+                        BorderThickness="1" CornerRadius="16" Padding="15,13" Margin="0,18,0,17">
+                    <StackPanel>
+                        <TextBlock Text="高清小贴士" Foreground="#E7F4FF" FontSize="11.5" FontWeight="SemiBold"/>
+                        <TextBlock Text="·  用支持数据传输的 USB 线" Foreground="#9CBBD5" FontSize="10.2"
+                                   TextWrapping="Wrap" Margin="0,9,0,0"/>
+                        <TextBlock Text="·  智能模式优先 H.265 编码" Foreground="#9CBBD5" FontSize="10.2"
+                                   TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        <TextBlock Text="·  关闭手机屏幕可减少发热" Foreground="#9CBBD5" FontSize="10.2"
+                                   TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="3">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                                   Foreground="#67D4C7" VerticalAlignment="Center"/>
+                        <TextBlock Text="本机传输 · 不上传画面" Foreground="#A9C8E0" FontSize="10.3"
+                                   Margin="7,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="v1.0.0  ·  scrcpy 5.1 内核" Foreground="#587D9A" FontSize="9.5"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Main surface -->
+        <Grid Grid.Column="1" Background="#F4F7FB" ClipToBounds="True">
+            <Ellipse Width="640" Height="640" HorizontalAlignment="Right" VerticalAlignment="Top"
+                     Margin="0,-350,-250,0" IsHitTestVisible="False">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#426BCBFF" Offset="0"/>
+                        <GradientStop Color="#006BCBFF" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid x:Name="TopBar" Grid.Row="0" Background="Transparent"
+                      MouseLeftButtonDown="TitleArea_MouseLeftButtonDown">
+                    <Border HorizontalAlignment="Left" VerticalAlignment="Center" Margin="32,0,0,0"
+                            Background="#F9FBFF" CornerRadius="12" Padding="11,6"
+                            BorderBrush="#E1EAF5" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="TopStatusDot" Width="7" Height="7" Fill="#64758B"
+                                     VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TopStatusText" Text="正在准备" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="#64758B" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Margin="0,0,12,0">
+                        <Button Style="{StaticResource GhostButton}" Click="OpenHelp_Click"
+                                AutomationProperties.Name="使用指南">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE897;" FontFamily="{StaticResource IconFont}" FontSize="12"
+                                           VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="使用指南" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Border Width="1" Height="18" Background="#D6E2EF" Margin="7,0,7,0"/>
+                        <Button Style="{StaticResource WindowButton}" Click="Minimize_Click"
+                                ToolTip="最小化" AutomationProperties.Name="最小化">
+                            <TextBlock Text="&#xE921;" FontFamily="{StaticResource IconFont}" FontSize="10"/>
+                        </Button>
+                        <Button Style="{StaticResource WindowButton}" Click="Maximize_Click"
+                                ToolTip="最大化" AutomationProperties.Name="最大化">
+                            <TextBlock x:Name="MaximizeGlyph" Text="&#xE922;"
+                                       FontFamily="{StaticResource IconFont}" FontSize="10"/>
+                        </Button>
+                        <Button Style="{StaticResource WindowCloseButton}" Click="Close_Click"
+                                ToolTip="关闭" AutomationProperties.Name="关闭">
+                            <TextBlock Text="&#xE8BB;" FontFamily="{StaticResource IconFont}" FontSize="10"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False">
+                    <StackPanel Margin="32,4,32,24">
+                        <!-- Hero -->
+                        <StackPanel>
+                            <TextBlock Text="USB 高清投屏" Foreground="#1677FF" FontSize="11" FontWeight="Bold"/>
+                            <TextBlock Text="手机画面，清晰落在电脑上" FontSize="29" FontWeight="Bold"
+                                       Foreground="{StaticResource InkBrush}" Margin="0,7,0,0"/>
+                            <TextBlock Text="连上数据线，一键把手机屏幕高清投到电脑。鼠标与键盘可直接操作手机。"
+                                       FontSize="12.5" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0"/>
+                        </StackPanel>
+
+                        <!-- Step 01: device -->
+                        <Border x:Name="DeviceCard" Margin="0,20,0,0" Background="White"
+                                BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="22"
+                                Padding="22,18,22,19" Effect="{StaticResource CardShadow}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="25" Height="25" CornerRadius="8" Background="#EAF3FF">
+                                            <TextBlock Text="01" FontSize="10" FontWeight="Bold"
+                                                       Foreground="#1677FF" HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="连接手机" Style="{StaticResource CardHeading}"
+                                                   Margin="9,0,0,0"/>
+                                        <TextBlock x:Name="DeviceCardSubtitle" Text="USB 数据线"
+                                                   FontSize="10.5" Foreground="{StaticResource SubtleBrush}"
+                                                   Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <Button x:Name="RescanButton" Style="{StaticResource LinkButton}"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            Click="Rescan_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE72C;" FontFamily="{StaticResource IconFont}"
+                                                       FontSize="11" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <TextBlock Text="重新检测" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <Grid Grid.Row="1" Margin="0,15,0,0">
+                                    <!-- Scanning -->
+                                    <StackPanel x:Name="ScanningPanel" Visibility="Collapsed"
+                                                HorizontalAlignment="Center" Margin="0,20,0,18">
+                                        <Border Width="64" Height="64" CornerRadius="20" Background="#EEF7FF"
+                                                HorizontalAlignment="Center">
+                                            <TextBlock Text="&#xE8EA;" FontFamily="{StaticResource IconFont}"
+                                                       FontSize="29" Foreground="#1677FF"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock x:Name="ScanningHintText" Text="正在寻找已连接的手机…"
+                                                   FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"
+                                                   HorizontalAlignment="Center" Margin="0,13,0,0"/>
+                                        <TextBlock Text="请用支持数据传输的 USB 线连接手机，并保持手机解锁。"
+                                                   FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                                   HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                        <ProgressBar IsIndeterminate="True" Width="220" Height="4"
+                                                     Margin="0,17,0,0" Background="#E4EDF7"
+                                                     Foreground="#1677FF" BorderThickness="0"/>
+                                    </StackPanel>
+
+                                    <!-- No device -->
+                                    <StackPanel x:Name="EmptyPanel">
+                                        <TextBlock Text="把手机连到电脑，三步就能投屏" FontSize="16"
+                                                   FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                        <TextBlock Text="首次使用需要开启 USB 调试，之后插线即可自动识别。"
+                                                   FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                                   Margin="0,5,0,0"/>
+                                        <Grid Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="11"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="11"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0" Background="#F7FAFD" CornerRadius="14"
+                                                    Padding="12,10">
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="24" Height="24" CornerRadius="8"
+                                                                Background="#E5F0FF">
+                                                            <TextBlock Text="1" FontSize="10.5" FontWeight="Bold"
+                                                                       Foreground="#1677FF"
+                                                                       HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <TextBlock Text="连接数据线" FontSize="12"
+                                                                   FontWeight="SemiBold" Foreground="#20364F"
+                                                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="使用支持数据传输的 USB 线，不要用只能充电的线。"
+                                                               FontSize="10.5" Foreground="#6D7F95"
+                                                               TextWrapping="Wrap" LineHeight="17"
+                                                               Margin="0,7,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Grid.Column="2" Background="#F7FAFD" CornerRadius="14"
+                                                    Padding="12,10">
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="24" Height="24" CornerRadius="8"
+                                                                Background="#E5F0FF">
+                                                            <TextBlock Text="2" FontSize="10.5" FontWeight="Bold"
+                                                                       Foreground="#1677FF"
+                                                                       HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <TextBlock Text="打开 USB 调试" FontSize="12"
+                                                                   FontWeight="SemiBold" Foreground="#20364F"
+                                                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="设置 → 开发者选项 → 打开“USB 调试”。"
+                                                               FontSize="10.5" Foreground="#6D7F95"
+                                                               TextWrapping="Wrap" LineHeight="17"
+                                                               Margin="0,7,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Grid.Column="4" Background="#F7FAFD" CornerRadius="14"
+                                                    Padding="12,10">
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="24" Height="24" CornerRadius="8"
+                                                                Background="#E5F0FF">
+                                                            <TextBlock Text="3" FontSize="10.5" FontWeight="Bold"
+                                                                       Foreground="#1677FF"
+                                                                       HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <TextBlock Text="在手机上允许" FontSize="12"
+                                                                   FontWeight="SemiBold" Foreground="#20364F"
+                                                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="弹窗出现时勾选“始终允许”，再点击“允许”。"
+                                                               FontSize="10.5" Foreground="#6D7F95"
+                                                               TextWrapping="Wrap" LineHeight="17"
+                                                               Margin="0,7,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <Border Margin="0,11,0,0" Background="#F0F8FF" BorderBrush="#D6EAFF"
+                                                BorderThickness="1" CornerRadius="11" Padding="11,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE946;"
+                                                               FontFamily="{StaticResource IconFont}"
+                                                               FontSize="12" Foreground="#1677FF"
+                                                               VerticalAlignment="Center"/>
+                                                    <TextBlock Text="找不到开发者选项？设置 → 关于手机 → 连续点击“版本号”7 次即可开启。"
+                                                               FontSize="10.5" Foreground="#4B6786"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               VerticalAlignment="Center" Margin="7,0,10,0"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Style="{StaticResource LinkButton}"
+                                                        Content="详细教程" Click="OpenHelp_Click"
+                                                        VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Device needs authorization or is offline -->
+                                    <Grid x:Name="ActionRequiredPanel" Visibility="Collapsed">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="56" Height="56" CornerRadius="18"
+                                                        Background="#FFF6E3">
+                                                    <TextBlock Text="&#xE8EA;"
+                                                               FontFamily="{StaticResource IconFont}"
+                                                               FontSize="25" Foreground="#D98A12"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"/>
+                                                </Border>
+                                                <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock x:Name="ActionDeviceName" Text="Android 手机"
+                                                                   FontSize="20" FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource InkBrush}"
+                                                                   VerticalAlignment="Center"/>
+                                                        <Border Background="#FFF2D5" CornerRadius="8"
+                                                                Padding="8,3" Margin="10,1,0,0"
+                                                                VerticalAlignment="Center">
+                                                            <TextBlock x:Name="ActionBadge" Text="等待授权"
+                                                                       FontSize="10" FontWeight="SemiBold"
+                                                                       Foreground="#A86408"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="ActionTitle" Text="发现新手机，还差最后一步"
+                                                               FontSize="12" Foreground="#566A82"
+                                                               Margin="0,5,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Border Margin="0,13,0,0" Background="#FFF9EF" BorderBrush="#FFE5B7"
+                                                    BorderThickness="1" CornerRadius="11" Padding="12,9">
+                                                <TextBlock x:Name="ActionDescription" FontSize="11.5"
+                                                           Foreground="#795A25" TextWrapping="Wrap"
+                                                           LineHeight="19"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Bottom"
+                                                    Margin="20,0,0,0">
+                                            <Button x:Name="ActionRescanButton"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Width="158" Height="44" Click="Rescan_Click">
+                                                <TextBlock x:Name="ActionRescanLabel" Text="已授权，重新检测"
+                                                           FontSize="12" FontWeight="SemiBold"/>
+                                            </Button>
+                                            <Button Style="{StaticResource LinkButton}" Content="查看连接教程"
+                                                    Margin="0,7,0,0" HorizontalAlignment="Center"
+                                                    Click="OpenHelp_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Ready -->
+                                    <Grid x:Name="ReadyPanel" Visibility="Collapsed">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="56" Height="56" CornerRadius="18"
+                                                        Background="#EAF4FF">
+                                                    <TextBlock Text="&#xE8EA;"
+                                                               FontFamily="{StaticResource IconFont}"
+                                                               FontSize="25" Foreground="#1677FF"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"/>
+                                                </Border>
+                                                <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock x:Name="ReadyDeviceName"
+                                                                   FontSize="20" FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource InkBrush}"
+                                                                   VerticalAlignment="Center"/>
+                                                        <ComboBox x:Name="DevicePicker"
+                                                                  Style="{StaticResource ModernCombo}"
+                                                                  Width="232" Height="34" Margin="0,0,8,0"
+                                                                  DisplayMemberPath="Label"
+                                                                  Visibility="Collapsed"
+                                                                  SelectionChanged="DevicePicker_SelectionChanged"/>
+                                                        <Border Background="#E5F8EF" CornerRadius="8"
+                                                                Padding="8,3" Margin="10,1,0,0"
+                                                                VerticalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Ellipse Width="6" Height="6"
+                                                                         Fill="#10B981"
+                                                                         VerticalAlignment="Center"/>
+                                                                <TextBlock Text="USB 已授权"
+                                                                           FontSize="10" FontWeight="SemiBold"
+                                                                           Foreground="#087D5C"
+                                                                           Margin="5,0,0,0"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="ReadyDeviceMeta" FontSize="11.5"
+                                                               Foreground="{StaticResource MutedBrush}"
+                                                               Margin="0,5,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,13,0,0">
+                                                <TextBlock Text="&#xE73E;"
+                                                           FontFamily="{StaticResource IconFont}"
+                                                           FontSize="11" Foreground="#10B981"
+                                                           VerticalAlignment="Center"/>
+                                                <TextBlock Text="设备就绪，点击右侧按钮开始高清投屏。"
+                                                           FontSize="11.5" Foreground="#5F7289"
+                                                           Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                    Margin="16,0,0,0">
+                                            <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}"
+                                                    Width="226" Height="53" Click="Start_Click">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE768;"
+                                                               FontFamily="{StaticResource IconFont}"
+                                                               FontSize="13" VerticalAlignment="Center"
+                                                               Margin="0,1,8,0"/>
+                                                    <TextBlock x:Name="StartButtonText" Text="开始高清投屏"
+                                                               FontSize="14" FontWeight="SemiBold"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <TextBlock x:Name="ReadyQualityHint" FontSize="10.3"
+                                                       Foreground="{StaticResource SubtleBrush}"
+                                                       HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Active session -->
+                                    <Grid x:Name="MirroringPanel" Visibility="Collapsed">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="56" Height="56" CornerRadius="18"
+                                                        Background="#EAF4FF">
+                                                    <TextBlock Text="&#xE7F4;"
+                                                               FontFamily="{StaticResource IconFont}"
+                                                               FontSize="26" Foreground="#1677FF"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"/>
+                                                </Border>
+                                                <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="正在高清投屏" FontSize="20"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource InkBrush}"
+                                                                   VerticalAlignment="Center"/>
+                                                        <Border Background="#E8F2FF" CornerRadius="8"
+                                                                Padding="8,3" Margin="10,1,0,0"
+                                                                VerticalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Ellipse Width="6" Height="6"
+                                                                         Fill="#1677FF"
+                                                                         VerticalAlignment="Center"/>
+                                                                <TextBlock x:Name="MirrorTimer" Text="00:00:00"
+                                                                           FontSize="10" FontWeight="SemiBold"
+                                                                           Foreground="#1265D6"
+                                                                           Margin="5,0,0,0"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="MirroringDeviceMeta" FontSize="11.5"
+                                                               Foreground="{StaticResource MutedBrush}"
+                                                               Margin="0,5,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <WrapPanel Margin="0,12,0,0">
+                                                <Border Background="#F0F7FF" CornerRadius="8" Padding="8,4"
+                                                        Margin="0,0,6,0">
+                                                    <TextBlock x:Name="MirroringQuality" Text="1080P · 16 Mbps · 60 FPS · H.265"
+                                                               FontSize="10.5" FontWeight="SemiBold"
+                                                               Foreground="#21598E"/>
+                                                </Border>
+                                                <Border Background="#F0F8F5" CornerRadius="8" Padding="8,4"
+                                                        Margin="0,0,6,0">
+                                                    <TextBlock x:Name="MirroringAudio" Text="声音已同步"
+                                                               FontSize="10.5" FontWeight="SemiBold"
+                                                               Foreground="#177258"/>
+                                                </Border>
+                                                <Border x:Name="FallbackBadge" Background="#FFF5E2"
+                                                        CornerRadius="8" Padding="8,4" Margin="0,0,6,0"
+                                                        Visibility="Collapsed">
+                                                    <TextBlock Text="H.264 自动兼容" FontSize="10.5"
+                                                               FontWeight="SemiBold" Foreground="#8E5B09"/>
+                                                </Border>
+                                            </WrapPanel>
+                                            <TextBlock Text="切换到投屏窗口操作：Alt+F 全屏 · Alt+H 主页 · Alt+B 返回"
+                                                       FontSize="10.3" Foreground="#7B8DA2" Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                    Margin="16,0,0,0">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <Button x:Name="ScreenshotButton"
+                                                        Style="{StaticResource SecondaryButton}"
+                                                        Width="112" Height="46" Click="Screenshot_Click"
+                                                        Margin="0,0,8,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="&#xE722;"
+                                                                   FontFamily="{StaticResource IconFont}"
+                                                                   FontSize="13" VerticalAlignment="Center"
+                                                                   Margin="0,1,6,0"/>
+                                                        <TextBlock Text="保存截图" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button x:Name="StopButton" Style="{StaticResource DangerButton}"
+                                                        Width="136" Height="46" Click="Stop_Click">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="&#xE71A;"
+                                                                   FontFamily="{StaticResource IconFont}"
+                                                                   FontSize="11" VerticalAlignment="Center"
+                                                                   Margin="0,0,6,0"/>
+                                                        <TextBlock x:Name="StopButtonText" Text="结束投屏"
+                                                                   VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                            </StackPanel>
+                                            <TextBlock Text="关闭投屏窗口也会结束本次投屏"
+                                                       FontSize="10" Foreground="{StaticResource SubtleBrush}"
+                                                       HorizontalAlignment="Right" Margin="0,8,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- Steps 02 and 03 -->
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.27*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border x:Name="QualityCard" Grid.Column="0" Background="White" CornerRadius="22"
+                                    Padding="20,17,20,18" Effect="{StaticResource CardShadow}">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#EAF3FF">
+                                                <TextBlock Text="02" FontSize="9.5" FontWeight="Bold"
+                                                           Foreground="#1677FF" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="画质设置" Style="{StaticResource CardHeading}"
+                                                       Margin="9,0,0,0"/>
+                                            <TextBlock Text="高清不缩水" FontSize="10.3"
+                                                       Foreground="{StaticResource SubtleBrush}"
+                                                       Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <Border HorizontalAlignment="Right" Background="#EDF6FF"
+                                                CornerRadius="8" Padding="8,3">
+                                            <TextBlock x:Name="QualityStateBadge" Text="推荐" FontSize="10"
+                                                       FontWeight="SemiBold" Foreground="#1265D6"/>
+                                        </Border>
+                                    </Grid>
+
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="8"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="8"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <RadioButton x:Name="PresetHd" Grid.Column="0"
+                                                     Style="{StaticResource PresetTile}"
+                                                     GroupName="QualityPresetGroup" Tag="hd"
+                                                     AutomationProperties.Name="高清 1080P 画质预设"
+                                                     IsChecked="True" Checked="Preset_Checked">
+                                            <StackPanel>
+                                                <WrapPanel>
+                                                    <TextBlock Text="高清 1080P" FontSize="13.5"
+                                                               FontWeight="SemiBold" Foreground="#19304C"/>
+                                                    <Border Background="#1677FF" CornerRadius="5"
+                                                            Padding="5,1" Margin="6,2,0,0">
+                                                        <TextBlock Text="推荐" FontSize="9" FontWeight="SemiBold"
+                                                                   Foreground="White"/>
+                                                    </Border>
+                                                </WrapPanel>
+                                                <TextBlock Text="1920 × 1080" FontSize="10.5" Foreground="#65788F"
+                                                           Margin="0,7,0,0"/>
+                                                <TextBlock Text="最高 60 帧 · 16 Mbps" FontSize="10"
+                                                           Foreground="#8798AC" Margin="0,3,0,0"/>
+                                            </StackPanel>
+                                        </RadioButton>
+
+                                        <RadioButton x:Name="PresetNative" Grid.Column="2"
+                                                     Style="{StaticResource PresetTile}"
+                                                     GroupName="QualityPresetGroup" Tag="native"
+                                                     AutomationProperties.Name="原画 2K+ 画质预设"
+                                                     Checked="Preset_Checked">
+                                            <StackPanel>
+                                                <WrapPanel>
+                                                    <TextBlock Text="原画 2K+" FontSize="13.5"
+                                                               FontWeight="SemiBold" Foreground="#19304C"/>
+                                                    <Border Background="#E8F2FF" CornerRadius="5"
+                                                            Padding="5,1" Margin="6,2,0,0">
+                                                        <TextBlock Text="极致" FontSize="9" FontWeight="SemiBold"
+                                                                   Foreground="#1265D6"/>
+                                                    </Border>
+                                                </WrapPanel>
+                                                <TextBlock Text="手机原生分辨率" FontSize="10.5" Foreground="#65788F"
+                                                           Margin="0,7,0,0"/>
+                                                <TextBlock Text="最高 60 帧 · 24 Mbps" FontSize="10"
+                                                           Foreground="#8798AC" Margin="0,3,0,0"/>
+                                            </StackPanel>
+                                        </RadioButton>
+
+                                        <RadioButton x:Name="PresetBalanced" Grid.Column="4"
+                                                     Style="{StaticResource PresetTile}"
+                                                     GroupName="QualityPresetGroup" Tag="balanced"
+                                                     AutomationProperties.Name="均衡 720P 画质预设"
+                                                     Checked="Preset_Checked">
+                                            <StackPanel>
+                                                <WrapPanel>
+                                                    <TextBlock Text="均衡 720P" FontSize="13.5"
+                                                               FontWeight="SemiBold" Foreground="#19304C"/>
+                                                    <Border Background="#F0F4F9" CornerRadius="5"
+                                                            Padding="5,1" Margin="6,2,0,0">
+                                                        <TextBlock Text="省流" FontSize="9" FontWeight="SemiBold"
+                                                                   Foreground="#64758B"/>
+                                                    </Border>
+                                                </WrapPanel>
+                                                <TextBlock Text="1280 × 720" FontSize="10.5" Foreground="#65788F"
+                                                           Margin="0,7,0,0"/>
+                                                <TextBlock Text="最高 30 帧 · 8 Mbps" FontSize="10"
+                                                           Foreground="#8798AC" Margin="0,3,0,0"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </Grid>
+
+                                    <Grid Margin="0,14,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="视频码率" FontSize="11.3" FontWeight="SemiBold"
+                                                   Foreground="#40566F" VerticalAlignment="Center"/>
+                                        <Slider x:Name="BitrateSlider" Grid.Column="1"
+                                                Style="{StaticResource ModernSlider}"
+                                                Minimum="4" Maximum="40" Value="16"
+                                                TickFrequency="1" SmallChange="1" LargeChange="4"
+                                                IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                                                Margin="14,0,12,0" ValueChanged="Bitrate_ValueChanged"
+                                                AutomationProperties.Name="视频码率"/>
+                                        <TextBlock x:Name="BitrateValue" Grid.Column="2" Text="16 Mbps"
+                                                   FontSize="11.5" FontWeight="SemiBold" Foreground="#1677FF"
+                                                   Width="66" TextAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="视频编码" FontSize="10.8" Foreground="#6A7D94"
+                                                       Margin="2,0,0,5"/>
+                                            <ComboBox x:Name="CodecCombo" Style="{StaticResource ModernCombo}"
+                                                      SelectedIndex="0" SelectionChanged="CodecCombo_SelectionChanged"
+                                                      AutomationProperties.Name="视频编码">
+                                                <ComboBoxItem Content="智能 · H.265 优先" Tag="Auto"/>
+                                                <ComboBoxItem Content="H.264 · 高兼容" Tag="H264"/>
+                                                <ComboBoxItem Content="H.265 · 高效率" Tag="H265"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="最高帧率" FontSize="10.8" Foreground="#6A7D94"
+                                                       Margin="2,0,0,5"/>
+                                            <ComboBox x:Name="FpsCombo" Style="{StaticResource ModernCombo}"
+                                                      SelectedIndex="1" SelectionChanged="FpsCombo_SelectionChanged"
+                                                      AutomationProperties.Name="最高帧率">
+                                                <ComboBoxItem Content="30 帧" Tag="30"/>
+                                                <ComboBoxItem Content="60 帧" Tag="60"/>
+                                                <ComboBoxItem Content="90 帧" Tag="90"/>
+                                                <ComboBoxItem Content="120 帧" Tag="120"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="OptionsCard" Grid.Column="2" Background="White" CornerRadius="22"
+                                    Padding="20,17,20,15" Effect="{StaticResource CardShadow}">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#EAF3FF">
+                                                <TextBlock Text="03" FontSize="9.5" FontWeight="Bold"
+                                                           Foreground="#1677FF" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="体验选项" Style="{StaticResource CardHeading}"
+                                                       Margin="9,0,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="偏好自动保存" FontSize="10.2"
+                                                   Foreground="{StaticResource SubtleBrush}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <StackPanel Margin="0,9,0,0">
+                                        <Grid Height="39">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="46"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#F1F6FD"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE767;"
+                                                           FontFamily="{StaticResource IconFont}" FontSize="12"
+                                                           Foreground="#4E79A9" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="同步声音" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="#263A53"/>
+                                                <TextBlock Text="Android 11+ · Opus 192 Kbps" FontSize="9.5"
+                                                           Foreground="#8394A9" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <CheckBox x:Name="AudioSwitch" Grid.Column="2"
+                                                      Style="{StaticResource ToggleSwitch}"
+                                                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Tag="audio" Checked="Setting_Changed" Unchecked="Setting_Changed"
+                                                      AutomationProperties.Name="同步声音"/>
+                                        </Grid>
+
+                                        <Grid Height="39">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="46"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#F1F6FD"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE7E8;"
+                                                           FontFamily="{StaticResource IconFont}" FontSize="12"
+                                                           Foreground="#4E79A9" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="关闭手机屏幕" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="#263A53"/>
+                                                <TextBlock Text="省电降温，电脑上照常操作" FontSize="9.5"
+                                                           Foreground="#8394A9" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <CheckBox x:Name="ScreenOffSwitch" Grid.Column="2"
+                                                      Style="{StaticResource ToggleSwitch}"
+                                                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Tag="screen-off" Checked="Setting_Changed"
+                                                      Unchecked="Setting_Changed"
+                                                      AutomationProperties.Name="关闭手机屏幕"/>
+                                        </Grid>
+
+                                        <Grid Height="39">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="46"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#F1F6FD"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE718;"
+                                                           FontFamily="{StaticResource IconFont}" FontSize="12"
+                                                           Foreground="#4E79A9" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="投屏窗口置顶" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="#263A53"/>
+                                                <TextBlock Text="始终显示在其他窗口上方" FontSize="9.5"
+                                                           Foreground="#8394A9" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <CheckBox x:Name="TopmostSwitch" Grid.Column="2"
+                                                      Style="{StaticResource ToggleSwitch}"
+                                                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Tag="on-top" Checked="Setting_Changed"
+                                                      Unchecked="Setting_Changed"
+                                                      AutomationProperties.Name="投屏窗口置顶"/>
+                                        </Grid>
+
+                                        <Grid Height="39">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="46"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#F1F6FD"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE945;"
+                                                           FontFamily="{StaticResource IconFont}" FontSize="12"
+                                                           Foreground="#4E79A9" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="连接后自动投屏" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="#263A53"/>
+                                                <TextBlock Text="检测到手机连接后自动开始" FontSize="9.5"
+                                                           Foreground="#8394A9" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <CheckBox x:Name="AutoMirrorSwitch" Grid.Column="2"
+                                                      Style="{StaticResource ToggleSwitch}"
+                                                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Tag="auto-mirror" Checked="Setting_Changed"
+                                                      Unchecked="Setting_Changed"
+                                                      AutomationProperties.Name="连接后自动投屏"/>
+                                        </Grid>
+
+                                        <Grid Height="39">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="46"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="24" Height="24" CornerRadius="8" Background="#F1F6FD"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE921;"
+                                                           FontFamily="{StaticResource IconFont}" FontSize="11"
+                                                           Foreground="#4E79A9" HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="投屏时最小化控制台" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="#263A53"/>
+                                                <TextBlock Text="让投屏窗口直接来到前面" FontSize="9.5"
+                                                           Foreground="#8394A9" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <CheckBox x:Name="MinimizeSwitch" Grid.Column="2"
+                                                      Style="{StaticResource ToggleSwitch}"
+                                                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Tag="minimize" Checked="Setting_Changed"
+                                                      Unchecked="Setting_Changed"
+                                                      AutomationProperties.Name="投屏时最小化控制台"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                                           Foreground="#7D92AB" VerticalAlignment="Center"/>
+                                <TextBlock Text="画面只在电脑与手机之间传输，不会上传云端。" FontSize="10.5"
+                                           Foreground="#7D8FA5" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource LinkButton}" Content="运行日志"
+                                        Click="OpenLogs_Click"/>
+                                <TextBlock Text="·" Margin="3,0" Foreground="#B8C5D5"
+                                           VerticalAlignment="Center"/>
+                                <Button Style="{StaticResource LinkButton}" Content="使用指南"
+                                        Click="OpenHelp_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- Help overlay -->
+        <Grid x:Name="HelpOverlay" Grid.ColumnSpan="2" Visibility="Collapsed" Background="#A60A1628"
+              Panel.ZIndex="20" MouseLeftButtonDown="HelpBackdrop_MouseLeftButtonDown">
+            <Border Width="780" MaxHeight="720" Background="White" CornerRadius="24" Padding="28,24,28,20"
+                    Effect="{StaticResource DialogShadow}" MouseLeftButtonDown="BlockPointer"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <StackPanel>
+                            <TextBlock Text="使用指南" FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource InkBrush}"/>
+                            <TextBlock Text="第一次连接？按下面步骤，1 分钟开始高清投屏。"
+                                       FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                        <Button Style="{StaticResource WindowButton}" HorizontalAlignment="Right"
+                                VerticalAlignment="Top" Click="CloseHelp_Click" ToolTip="关闭"
+                                AutomationProperties.Name="关闭使用指南">
+                            <TextBlock Text="&#xE8BB;" FontFamily="{StaticResource IconFont}" FontSize="10"/>
+                        </Button>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" Margin="0,16,0,8" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="1. 打开 USB 调试" Style="{StaticResource GuideHeadingFirst}"/>
+                            <TextBlock Style="{StaticResource GuideBody}"
+                                       Text="设置 → 关于手机 → 连续点击“版本号”7 次（部分机型为“OS 版本”或“内部版本号”）。返回设置进入“开发者选项”，开启“USB 调试”。小米 / Redmi 还需开启“USB 安装”，并在弹窗中选择允许。"/>
+
+                            <TextBlock Text="2. 连接手机并开始投屏" Style="{StaticResource GuideHeading}"/>
+                            <TextBlock Style="{StaticResource GuideBody}"
+                                       Text="用支持数据传输的 USB 线连接电脑。解锁手机，在“允许 USB 调试吗？”弹窗中勾选“始终允许使用这台计算机进行调试”，再点击允许。识别成功后回到本软件点击“开始高清投屏”，或在体验选项中开启“连接后自动投屏”。"/>
+
+                            <TextBlock Text="3. 高清画质说明" Style="{StaticResource GuideHeading}"/>
+                            <TextBlock Style="{StaticResource GuideBody}"
+                                       Text="高清 1080P 使用 1920 × 1080、60 帧、16 Mbps；原画 2K+ 使用设备原生分辨率、60 帧、24 Mbps。智能编码优先 H.265，若手机编码器不支持，会在保持分辨率与码率不变的前提下重试 H.264。内核已禁止“编码出错后自动降分辨率”。实际输出不会超过手机屏幕及其编码器上限。"/>
+
+                            <TextBlock Text="4. 投屏窗口快捷键" Style="{StaticResource GuideHeading}"/>
+                            <Border Background="#F7FAFD" CornerRadius="13" Padding="14,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="176"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Alt + F / F11"
+                                               Style="{StaticResource GuideBody}" Foreground="#1E4E88"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="切换全屏"
+                                               Style="{StaticResource GuideBody}"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Alt + G"
+                                               Style="{StaticResource GuideBody}" Foreground="#1E4E88"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="按 1:1 原始像素显示"
+                                               Style="{StaticResource GuideBody}"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Alt + H / B / S"
+                                               Style="{StaticResource GuideBody}" Foreground="#1E4E88"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="主页 / 返回 / 最近任务"
+                                               Style="{StaticResource GuideBody}"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Alt + O / Alt + Shift + O"
+                                               Style="{StaticResource GuideBody}" Foreground="#1E4E88"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="关闭手机屏幕 / 点亮手机屏幕"
+                                               Style="{StaticResource GuideBody}"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Alt + P / Alt + R"
+                                               Style="{StaticResource GuideBody}" Foreground="#1E4E88"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="电源键 / 旋转屏幕"
+                                               Style="{StaticResource GuideBody}"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Alt + Q"
+                                               Style="{StaticResource GuideBody}" Foreground="#1E4E88"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="退出本次投屏"
+                                               Style="{StaticResource GuideBody}"/>
+                                </Grid>
+                            </Border>
+
+                            <TextBlock Text="5. 常见问题" Style="{StaticResource GuideHeading}"/>
+                            <TextBlock Style="{StaticResource GuideBody}"
+                                       Text="找不到手机：确认数据线能传数据，换一个 USB 接口；在 Windows 设备管理器确认没有带黄色感叹号的 Android / ADB 设备，部分品牌需要安装厂商 USB 驱动。仍无弹窗时，可在开发者选项中撤销 USB 调试授权后重新插线。"/>
+                            <TextBlock Style="{StaticResource GuideBody}" Margin="0,5,0,0"
+                                       Text="画面卡顿：选择“均衡 720P”或把帧率调至 30 / 60 帧；开启“关闭手机屏幕”；尽量使用原装或高速数据线，并连接电脑后置 USB 接口。"/>
+                            <TextBlock Style="{StaticResource GuideBody}" Margin="0,5,0,0"
+                                       Text="没有声音：声音转发需要 Android 11 及以上，旧版系统会自动仅投屏视频。"/>
+                            <TextBlock Style="{StaticResource GuideBody}" Margin="0,5,0,0"
+                                       Text="H.265 启动失败：自动模式无感回退到 H.264；手动选择 H.265 失败时，请把“视频编码”改回 H.264 或智能。"/>
+                            <TextBlock Style="{StaticResource GuideBody}" Margin="0,5,0,0"
+                                       Text="提示未授权：解锁手机并在弹窗点允许；若没有弹窗，重新插拔数据线，或撤销 USB 调试授权后再连接。"/>
+
+                            <TextBlock Text="6. 数据与内核" Style="{StaticResource GuideHeading}"/>
+                            <TextBlock Style="{StaticResource GuideBody}"
+                                       Text="CrispMirror（清屏投屏）在本机通过 USB / ADB 传输画面，不收集也不上传设备信息与屏幕内容。本应用使用未经修改的 scrcpy 5.1（Apache-2.0）和 ADB 37.0.4，来源为 Genymobile/scrcpy 官方发布包。关闭“连接后自动投屏”即可改为每次手动开始。"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="2" Margin="0,8,0,0">
+                        <TextBlock Text="连接状态和操作均保存在本机。" FontSize="10.5"
+                                   Foreground="{StaticResource SubtleBrush}" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource PrimaryButton}" Width="118" Height="40"
+                                HorizontalAlignment="Right" Click="CloseHelp_Click" Content="我知道了"
+                                FontSize="12.5"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Error overlay -->
+        <Grid x:Name="ErrorOverlay" Grid.ColumnSpan="2" Visibility="Collapsed" Background="#A60A1628"
+              Panel.ZIndex="24" MouseLeftButtonDown="ErrorBackdrop_MouseLeftButtonDown">
+            <Border Width="590" Background="White" CornerRadius="22" Padding="25,22"
+                    Effect="{StaticResource DialogShadow}" MouseLeftButtonDown="BlockPointer"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="48" Height="48" CornerRadius="15" Background="#FFF1EC">
+                                <TextBlock Text="&#xE7BA;"
+                                           FontFamily="{StaticResource IconFont}" FontSize="22"
+                                           Foreground="#E56639" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="ErrorTitle" Text="投屏未能开始" FontSize="18"
+                                           FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="画面没有传输，请按下面的提示处理" FontSize="10.5"
+                                           Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Style="{StaticResource WindowButton}" HorizontalAlignment="Right"
+                                VerticalAlignment="Top" Click="CloseError_Click" ToolTip="关闭"
+                                AutomationProperties.Name="关闭错误提示">
+                            <TextBlock Text="&#xE8BB;" FontFamily="{StaticResource IconFont}" FontSize="10"/>
+                        </Button>
+                    </Grid>
+                    <TextBlock x:Name="ErrorMessage" FontSize="12.5" Foreground="#435970"
+                               TextWrapping="Wrap" LineHeight="22" Margin="0,16,0,0"/>
+                    <Border Background="#F7F9FC" BorderBrush="#E5ECF4" BorderThickness="1"
+                            CornerRadius="11" Padding="12,10" Margin="0,13,0,0" MaxHeight="170">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      Focusable="False">
+                            <TextBlock x:Name="ErrorDetailText" FontFamily="{StaticResource MonoFont}"
+                                       FontSize="10.5" Foreground="#53657C" TextWrapping="Wrap"
+                                       LineHeight="18"/>
+                        </ScrollViewer>
+                    </Border>
+                    <Grid Margin="0,16,0,0">
+                        <Button Style="{StaticResource LinkButton}" Content="复制诊断信息"
+                                HorizontalAlignment="Left" VerticalAlignment="Center"
+                                Click="CopyDiagnostic_Click"/>
+                        <Button Style="{StaticResource PrimaryButton}" Width="116" Height="40"
+                                HorizontalAlignment="Right" Content="知道了" FontSize="12.5"
+                                Click="CloseError_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Toast -->
+        <Border x:Name="ToastHost" Grid.ColumnSpan="2" Visibility="Collapsed"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,22"
+                Background="#EE172A44" CornerRadius="12" Padding="16,10" Panel.ZIndex="30"
+                IsHitTestVisible="False" Effect="{StaticResource SoftShadow}">
+            <TextBlock x:Name="ToastText" Text="" Foreground="White" FontSize="11.5"/>
+        </Border>
+    </Grid>
+</Window>

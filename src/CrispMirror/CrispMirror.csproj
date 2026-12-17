@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>11.0</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>CrispMirror</AssemblyName>
+    <RootNamespace>CrispMirror</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>CrispMirror</Product>
+    <AssemblyTitle>CrispMirror</AssemblyTitle>
+    <Description>CrispMirror（清屏投屏）— 高清 USB 手机投屏</Description>
+    <Authors>MitPeng</Authors>
+    <Company>MitPeng</Company>
+    <Copyright>Copyright (c) 2026 MitPeng</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/MitPeng/crispmirror</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CrispMirror.Core\CrispMirror.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo.png" />
+    <EmbeddedResource Include="Assets\scrcpy-win64-v5.1.zip" LogicalName="CrispMirror.Assets.scrcpy-win64-v5.1.zip" />
+  </ItemGroup>
+</Project>
